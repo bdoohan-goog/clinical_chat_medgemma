@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="report-wrapper">
+    
+    <div class="report-header">
+        <div class="header-content">
+            <div class="header-left">
+                <span class="label">Clinical Research Report</span>
+                <h1>{{ findings.query }}</h1>
+            </div>
+            <div class="header-right">
+                <span class="date-badge">{{ findings.date }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-container">
+        <div class="section-title">
+            <span class="icon">📷</span> Reference Imagery (Wikimedia Commons)
+        </div>
+        
+        {% if images %}
+        <div class="image-grid">
+            {% for img in images %}
+            <div class="media-card">
+                <div class="media-preview">
+                    <a href="{{ img.url }}" target="_blank">
+                        <img src="{{ img.url }}" alt="{{ img.title }}">
+                    </a>
+                </div>
+                <div class="media-info">
+                    <div class="media-title" title="{{ img.title }}">{{ img.title }}</div>
+                    <div class="media-meta">
+                        <span class="license-tag">{{ img.license }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No public reference imagery found for this specific query.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="section-container">
+        <div class="section-title">
+            <span class="icon">🔬</span> Latest Clinical Trials & Literature (PubMed)
+        </div>
+        
+        <div class="articles-list">
+            {% if articles %}
+                {% for article in articles %}
+                <div class="article-card">
+                    <div class="article-header">
+                        <h3><a href="{{ article.url }}" target="_blank">{{ article.title }}</a></h3>
+                    </div>
+                    <div class="article-meta">
+                        <span class="authors">{{ article.citation }}</span>
+                    </div>
+                    <div class="article-body">
+                        <p>{{ article.snippet }}</p>
+                    </div>
+                    <div class="article-footer">
+                        <a href="{{ article.url }}" target="_blank" class="read-link">Read Full Abstract &rarr;</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>No recent clinical trials found in the last year matching this exact term.</p>
+                    <p>Try a broader search term (e.g. use "Lung Cancer" instead of "Stage 4 Lung Cancer").</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="action-bar">
+        <a href="/" class="btn-primary-outline">Start New Search</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capricorn Medical Research</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container-nav">
+            <div class="logo-area">
+                <span class="logo-bold">Capricorn</span>
+                <span class="logo-light">| Medical Research</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">New Search</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% if not findings %}
+        <div class="hero-section">
+            <div class="search-box-container">
+                <h2>Begin Clinical Research Case</h2>
+                <p class="subtitle">Access global medical registries, clinical trials, and imaging archives.</p>
+                
+                <form action="/" method="POST" class="search-form" onsubmit="document.getElementById('loading-indicator').style.display='block'">
+                    <div class="input-group">
+                        <input type="text" name="query" placeholder="Enter condition (e.g. Glioblastoma, Acute Myeloid Leukemia)" required autocomplete="off">
+                        <button type="submit">Generate Report</button>
+                    </div>
+                </form>
+                
+                <div id="loading-indicator" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Consulting PubMed & Wikimedia Archives...<br><span class="small-text">(This may take 10-15 seconds)</span></p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Capricorn Medical Research System. For demonstration purposes only.</p>
+    </footer>
+</body>
+</html>
